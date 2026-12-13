@@ -1,0 +1,14 @@
+[Unit]
+Description=Solana Telegram alert bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/solana-tg-alerts
+EnvironmentFile=/opt/solana-tg-alerts/.env
+ExecStart=/usr/bin/python3 /opt/solana-tg-alerts/bot.py
+Restart=always
+RestartSec=5
+User=nobody
+
+[Install]
+WantedBy=multi-user.target
